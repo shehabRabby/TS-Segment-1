@@ -212,3 +212,17 @@ type IsString<T> = T extends string ? "yes" : "no";
 type Test1 = IsString<string>; // Test1 type hobe "yes"
 type Test2 = IsString<number>; // Test2 type hobe "no"
 // console.log(`Is string: ${Test1}, Is string: ${Test2}`); 
+
+
+//mapped types
+ type TReadOnly<T> ={
+  readonly [P in keyof T]: T[P];
+ }
+ type TProductReadOnly = TReadOnly<TProduct>;
+
+
+ type PartialProduct = Partial<TProduct>; // Partial type makes all properties optional
+ type RequiredProduct = Required<PartialProduct>; // Required type makes all properties required
+ type PickProduct = Pick<TProduct, "productName" | "price">; // Pick type selects specific properties
+ type OmitProduct = Omit<TProduct, "address">; // Omit type excludes specific properties
+
